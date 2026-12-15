@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九八堂论坛_本地生活交流社区_兴趣圈子讨论平台</title>
+<meta name="description" content="九八堂论坛是本地生活交流社区，涵盖同城聚会、兴趣圈子、二手闲置、职场经验、亲子教育等话题，支持发帖互动与实用经验分享。">
+<meta name="keywords" content="九八堂论坛,本地生活交流社区,同城兴趣圈子,九八堂帖子,社区讨论平台">
+<link rel="canonical" href="https://www.jiubatang.example/">
+<meta property="og:title" content="九八堂论坛_本地生活交流社区_兴趣圈子讨论平台">
+<meta property="og:description" content="九八堂论坛汇聚同城生活、兴趣圈子与实用经验，打造温暖可信的社区讨论空间。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#1f6f78;
+  --brand-dark:#14505a;
+  --brand-light:#3f9aa4;
+  --accent:#f2a33a;
+  --accent-soft:#fdf1de;
+  --ink:#16282e;
+  --ink-soft:#4a626b;
+  --line:#dce6e9;
+  --bg:#f4f8f9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(20,60,70,.08);
+  --shadow-hover:0 14px 38px rgba(20,60,70,.16);
+  --max:1180px;
+  --fs-base:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:var(--fs-base)}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid rgba(242,163,58,.75);
+  outline-offset:2px;
+  border-radius:6px;
+}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700;color:var(--ink)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(92%,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:200}
+.skip:focus{left:1em;top:1em}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.32rem;font-weight:800;letter-spacing:.02em;color:var(--brand-dark);
+}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,111,120,.32);
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-dark)}
+.main-nav ul{display:flex;flex-wrap:wrap;gap:.2rem}
+.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:999px;
+  font-size:.95rem;color:var(--ink-soft);font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--brand-dark)}
+.main-nav a.active{background:var(--brand);color:#fff}
+.header-actions{display:flex;align-items:center;gap:.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;
+  border:1px solid transparent;border-radius:999px;padding:.55rem 1.15rem;
+  font-size:.95rem;font-weight:600;font-family:inherit;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,111,120,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(31,111,120,.35)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-light);background:#f0f9fa}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 82% 12%,rgba(63,154,164,.28),transparent 55%),
+    radial-gradient(circle at 8% 88%,rgba(242,163,58,.2),transparent 50%),
+    linear-gradient(160deg,#eaf5f6 0%,#f7fbfc 55%,#fdf6ea 100%);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-block;background:var(--accent-soft);color:var(--brand-dark);
+  border:1px solid rgba(242,163,58,.4);
+  padding:.3rem .85rem;border-radius:999px;font-size:.82rem;font-weight:700;
+  margin-bottom:1rem;letter-spacing:.04em;
+}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);letter-spacing:.01em}
+.hero h1 span{color:var(--brand);position:relative}
+.hero-lead{font-size:1.02rem;color:var(--ink-soft);max-width:44ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0 1.6rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+.hero-figure img{border-radius:var(--radius);box-shadow:var(--shadow-hover);aspect-ratio:4/3;object-fit:cover;width:100%}
+
+.hero-search{display:flex;gap:.5rem;margin-top:.4rem;max-width:520px}
+.hero-search input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;
+  padding:.7rem 1.1rem;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.hero-search input:focus{border-color:var(--brand-light)}
+.search-hint{font-size:.82rem;color:var(--ink-soft);margin-top:.5rem;min-height:1.2em}
+
+/* Section basics */
+section{padding:3.2rem 0}
+.section-head{max-width:62ch;margin-bottom:1.9rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.section-head h2 em{font-style:normal;color:var(--brand)}
+.section-head p{color:var(--ink-soft)}
+.section-alt{background:#fff;border-block:1px solid var(--line)}
+
+/* Cards grid */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:var(--brand-light)}
+.card h3{font-size:1.08rem;margin-bottom:.5rem}
+.card p{font-size:.94rem;color:var(--ink-soft);margin-bottom:.8rem}
+.card-icon{
+  width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;
+  font-size:1.25rem;background:var(--accent-soft);color:var(--brand-dark);margin-bottom:.9rem;
+}
+.tagline{font-size:.82rem;color:var(--brand);font-weight:700;letter-spacing:.04em}
+
+/* Topic filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.post:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.post-meta{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--ink-soft);flex-wrap:wrap}
+.badge{
+  background:#eef6f7;color:var(--brand-dark);border-radius:999px;
+  padding:.15rem .65rem;font-size:.76rem;font-weight:700;
+}
+.post h3{font-size:1.05rem;margin:0}
+.post-link{color:var(--ink)}
+.post-link:hover{color:var(--brand)}
+.post-excerpt{font-size:.92rem;color:var(--ink-soft);margin:0;flex:1}
+.post-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding-top:.35rem}
+.post-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.32rem .78rem;font-size:.82rem;cursor:pointer;
+  font-family:inherit;font-weight:600;transition:all .18s;display:inline-flex;align-items:center;gap:.32rem;
+}
+.mini-btn:hover{border-color:var(--brand-light);color:var(--brand-dark);background:#f4fbfb}
+.mini-btn.liked{background:#fde8e8;border-color:#f3b0b0;color:#b13434}
+.mini-btn.saved{background:var(--accent-soft);border-color:rgba(242,163,58,.55);color:#9a6410}
+.author{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--ink-soft)}
+.author-avatar{width:1.9rem;height:1.9rem;border-radius:50%;background:linear-gradient(135deg,var(--brand-light),var(--brand));color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;border:0;cursor:pointer;padding:0;font-family:inherit}
+.author-avatar:hover{filter:brightness(1.1)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* Feature strip */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.feature img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.feature ul{display:grid;gap:.8rem;margin-top:1rem}
+.feature li{display:flex;gap:.7rem;font-size:.95rem;color:var(--ink-soft)}
+.feature li::before{content:"◆";color:var(--accent);font-size:.8rem;line-height:1.9;flex:none}
+.feature li strong{color:var(--ink)}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);font-family:inherit;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f5fbfb}
+.faq-q .arrow{transition:transform .22s;color:var(--brand);font-size:.9rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1rem}
+.faq-a p{font-size:.93rem;color:var(--ink-soft);margin:0}
+
+/* Newsletter / join */
+.join{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:22px;padding:2.4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.join h2{color:#fff;font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.join p{color:rgba(255,255,255,.86)}
+.join form{display:flex;gap:.6rem;flex-wrap:wrap}
+.join input{
+  flex:1;min-width:180px;border:0;border-radius:999px;padding:.75rem 1.1rem;
+  font-family:inherit;font-size:.95rem;color:var(--ink);
+}
+.join .btn-primary{background:var(--accent);color:#3a2606;box-shadow:none}
+.join .btn-primary:hover{background:#ffb84d;color:#3a2606}
+.join-note{font-size:.82rem;color:rgba(255,255,255,.78);margin-top:.6rem}
+
+/* Footer */
+.site-footer{background:#102a30;color:#c3d6db;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#c3d6db;font-size:.9rem}
+.site-footer a:hover{color:var(--accent)}
+.site-footer li{margin-bottom:.45rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fa9b0;
+}
+
+/* Floating */
+.float-actions{position:fixed;right:1rem;bottom:1.2rem;display:flex;flex-direction:column;gap:.55rem;z-index:90}
+.fab{
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:#fff;color:var(--brand-dark);box-shadow:var(--shadow-hover);
+  font-size:1rem;display:grid;place-items:center;transition:transform .18s,background .18s;
+}
+.fab:hover{transform:translateY(-3px);background:var(--brand);color:#fff}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,140%);
+  background:#10333a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;z-index:300;transition:transform .3s ease;box-shadow:var(--shadow-hover);
+  max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(12,36,42,.55);display:none;
+  place-items:center;z-index:250;padding:1.2rem;
+}
+.modal.show{display:grid}
+.modal-box{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;
+  padding:1.7rem;box-shadow:0 24px 60px rgba(10,35,42,.35);animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{margin-bottom:.6rem}
+.modal-box p{font-size:.93rem;color:var(--ink-soft)}
+.modal-close{
+  margin-top:1rem;width:100%;justify-content:center;
+}
+.form-field{margin-bottom:.8rem}
+.form-field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.3rem}
+.form-field input,.form-field textarea,.form-field select{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-family:inherit;font-size:.94rem;color:var(--ink);background:#fff;
+}
+.form-field textarea{min-height:90px;resize:vertical}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{order:-1}
+  .feature{grid-template-columns:1fr}
+  .join{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  html{font-size:15px}
+  .nav-toggle{display:inline-flex;align-items:center}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.8rem 4vw 1.1rem;box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.7rem .9rem;border-radius:10px}
+  .header-actions .btn-ghost{display:none}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .hero{padding:2.2rem 0}
+  .hero-stats{gap:1.1rem}
+  section{padding:2.4rem 0}
+  .join{padding:1.6rem;border-radius:18px}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  .float-actions{right:.7rem;bottom:.9rem}
+}
+@media (max-width:420px){
+  .hero-search{flex-direction:column}
+  .hero-search .btn{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="九八堂论坛首页">
+      <span class="logo-mark" aria-hidden="true">九八</span>
+      <span>九八堂论坛</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#topics">话题广场</a></li>
+        <li><a href="#circles">兴趣圈子</a></li>
+        <li><a href="#guide">社区指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost" type="button" id="openPostModal">发帖入口</button>
+      <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">同城生活 · 兴趣交流 · 经验互助</span>
+        <h1>九八堂论坛，让<span>本地生活</span>与真实经验被看见</h1>
+        <p class="hero-lead">九八堂论坛是一个以本地生活交流与兴趣圈子为核心的社区讨论平台。在这里，邻里互助、同城聚会、二手闲置、职场经验、亲子教育都能找到同频的人，发帖、回帖、收藏、转发，把日常里的小经验变成大家共用的实用答案。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">浏览热门帖子</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>12.8万</strong><span>累计注册成员</span></div>
+          <div class="stat"><strong>36个</strong><span>兴趣与生活版块</span></div>
+          <div class="stat"><strong>日均 2400+</strong><span>新帖与回帖互动</span></div>
+        </div>
+        <form class="hero-search" id="searchForm" role="search" aria-label="站内话题搜索">
+          <label class="skip" for="searchInput">搜索九八堂论坛话题</label>
+          <input id="searchInput" type="search" placeholder="搜索话题，例如：同城聚会、闲置置换、亲子阅读" autocomplete="off">
+          <button class="btn btn-primary" type="submit">搜索</button>
+        </form>
+        <p class="search-hint" id="searchHint" aria-live="polite"></p>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80"
+             alt="九八堂论坛成员在社区活动中围坐交流生活经验的场景" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>话题广场：<em>九八堂论坛</em>里的真实讨论</h2>
+        <p>每天，成千上万条帖子在九八堂论坛被发布与回复。它们不追求流量噱头，而是把生活里的具体问题说清楚：哪家维修靠谱、哪条路线省时、哪种育儿方法更省心、哪次活动值得再去一次。下面按类别筛一筛，找到你今天想参与的话题。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="话题分类筛选">
+        <button class="chip active" type="button" data-filter="all">全部话题</button>
+        <button class="chip" type="button" data-filter="life">同城生活</button>
+        <button class="chip" type="button" data-filter="interest">兴趣圈子</button>
+        <button class="chip" type="button" data-filter="market">闲置置换</button>
+        <button class="chip" type="button" data-filter="work">职场经验</button>
+        <button class="chip" type="button" data-filter="family">亲子教育</button>
+      </div>
+
+      <div class="grid grid-3" id="postGrid">
+        <article class="post" data-cat="life" data-title="九月社区夜跑路线实测 三公里小环线配速友好">
+          <div class="post-meta"><span class="badge">同城生活</span><span>12月1日</span><span>阅读 3862</span></div>
+          <h3><a class="post-link" href="#topics">九月社区夜跑路线实测：三公里小环线，配速友好</a></h3>
+          <p class="post-excerpt">整理了小区北门到河堤绿道的完整路况，包括路灯亮度、补水点和避让电动车的路段，新手照着跑不容易迷路，也欢迎补充你发现的新路线。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="跑团老陈" data-bio="九八堂论坛跑步圈子活跃成员，坚持晨跑六年，乐于整理路线与配速心得。">陈</button>跑团老陈</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="126">赞 126</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="market" data-title="闲置书桌与单人沙发同城自提 可换绿植">
+          <div class="post-meta"><span class="badge">闲置置换</span><span>12月2日</span><span>阅读 2140</span></div>
+          <h3><a class="post-link" href="#topics">闲置书桌与单人沙发同城自提，也可换绿植</a></h3>
+          <p class="post-excerpt">搬家清理出实木书桌和布艺沙发，成色完好，九成新以上。支持同城自提，也愿意和喜欢养绿植的朋友置换，具体尺寸都写在帖子里了。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="小满生活记" data-bio="九八堂论坛闲置置换版常驻，习惯把物品成色和尺寸交代清楚。">满</button>小满生活记</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="84">赞 84</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="work" data-title="转行第一年 如何在九八堂论坛找到靠谱的内推信息">
+          <div class="post-meta"><span class="badge">职场经验</span><span>11月29日</span><span>阅读 5217</span></div>
+          <h3><a class="post-link" href="#topics">转行第一年：如何在九八堂论坛找到靠谱的内推信息</a></h3>
+          <p class="post-excerpt">分享我筛选内推帖的三条标准，以及和发帖人沟通时最该问清的四个问题。渠道本身没有好坏，关键在于把岗位、节奏和收入结构问明白。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="阿良讲职场" data-bio="从事招聘八年，在九八堂论坛分享求职与职业规划内容。">良</button>阿良讲职场</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="203">赞 203</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="family" data-title="亲子共读计划 每晚二十分钟的三本绘本顺序">
+          <div class="post-meta"><span class="badge">亲子教育</span><span>11月30日</span><span>阅读 4415</span></div>
+          <h3><a class="post-link" href="#topics">亲子共读计划：每晚二十分钟的三本绘本顺序</a></h3>
+          <p class="post-excerpt">孩子坐不住不是毛病，节奏安排错了才是。分享我们坚持半年的共读顺序：一本熟悉的老书、一本图画多的新书、一本能一起演的小故事。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="书香妈妈" data-bio="小学语文教师，在九八堂论坛亲子版持续记录共读实践。">书</button>书香妈妈</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="158">赞 158</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="interest" data-title="手冲咖啡入门 器具清单和三次失败记录">
+          <div class="post-meta"><span class="badge">兴趣圈子</span><span>12月1日</span><span>阅读 3096</span></div>
+          <h3><a class="post-link" href="#topics">手冲咖啡入门：器具清单和我的三次失败记录</a></h3>
+          <p class="post-excerpt">从磨豆到闷蒸，把新手最容易踩的坑写成一份复盘。文末附了九八堂论坛咖啡同好整理的水温与粉水比参考表，欢迎补充你的日常参数。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="豆子研究所" data-bio="九八堂论坛咖啡圈子发起人，热衷记录家用器具的实测体验。">豆</button>豆子研究所</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="97">赞 97</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="life" data-title="社区菜市早市逛法 哪几个摊位值得固定回购">
+          <div class="post-meta"><span class="badge">同城生活</span><span>11月27日</span><span>阅读 2735</span></div>
+          <h3><a class="post-link" href="#topics">社区菜市早市逛法：哪几个摊位值得固定回购</a></h3>
+          <p class="post-excerpt">早市七点前到货最全，八点半以后有清仓价。帖子里按蔬菜、水产、豆制品分别列出稳定摊位，也提醒大家注意秤和包装袋的常见问题。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="早市观察员" data-bio="在九八堂论坛生活版分享菜市、便利店和社区服务实用信息。">早</button>早市观察员</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="112">赞 112</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="interest" data-title="周末徒步搭子招募 十公里轻装路线说明">
+          <div class="post-meta"><span class="badge">兴趣圈子</span><span>12月2日</span><span>阅读 1876</span></div>
+          <h3><a class="post-link" href="#topics">周末徒步搭子招募：十公里轻装路线说明</a></h3>
+          <p class="post-excerpt">集合时间、装备建议、下撤点和途中补给都写清楚了。九八堂论坛的徒步圈子一直强调量力而行，报名前请先评估自身体能。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="山野小林" data-bio="户外爱好者，在九八堂论坛组织过十余次轻装徒步活动。">山</button>山野小林</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="73">赞 73</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="work" data-title="远程协作三年 我总结的沟通时间表">
+          <div class="post-meta"><span class="badge">职场经验</span><span>11月28日</span><span>阅读 4120</span></div>
+          <h3><a class="post-link" href="#topics">远程协作三年：我总结的沟通时间表</a></h3>
+          <p class="post-excerpt">把异步沟通和同步会议分开，效率会明显提升。这份时间表包含每日站会、文档回复窗口和紧急事项的判定线，适合小团队直接套用。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="效率笔记君" data-bio="负责跨城市团队协作，长期在九八堂论坛记录工作方法。">效</button>效率笔记君</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="141">赞 141</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="market" data-title="旧自行车翻新记录 换胎与链条保养清单">
+          <div class="post-meta"><span class="badge">闲置置换</span><span>11月26日</span><span>阅读 1493</span></div>
+          <h3><a class="post-link" href="#topics">旧自行车翻新记录：换胎与链条保养清单</a></h3>
+          <p class="post-excerpt">花了一个周末把闲置自行车翻新，费用和工具都列出来了。九八堂论坛里几位修理达人还补充了刹车片的检查方法，很实用。</p>
+          <div class="post-foot">
+            <div class="author"><button class="author-avatar" type="button" data-author="螺丝钉" data-bio="动手达人，在九八堂论坛分享维修与翻新的低成本方案。">螺</button>螺丝钉</div>
+            <div class="post-actions">
+              <button class="mini-btn like" type="button" data-count="66">赞 66</button>
+              <button class="mini-btn save" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有匹配到相关话题，换个关键词试试，或回到「全部话题」继续浏览。</p>
+    </div>
+  </section>
+
+  <section class="section-alt" id="circles">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>兴趣圈子：把<em>同频的人</em>聚到一起</h2>
+        <p>九八堂论坛的内容不是堆在一起的，而是按兴趣和生活场景分成一个个圈子。每个圈子有自己的置顶帖、新手指引和固定活动节奏，新成员很容易找到入口。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🏃</div>
+          <span class="tagline">运动健康</span>
+          <h3>跑步与徒步圈</h3>
+          <p>每周固定约跑、季节性徒步路线库、装备交换帖。圈子内部强调安全第一，活动前统一确认体能和天气情况。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">☕</div>
+          <span class="tagline">生活美学</span>
+          <h3>咖啡与烘焙圈</h3>
+          <p>从器具测评到配方交流，鼓励把失败过程也写出来。每月一次线下冲煮小聚，新人可以直接带上问题现场请教。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📚</div>
+          <span class="tagline">亲子成长</span>
+          <h3>亲子共读圈</h3>
+          <p>按年龄段整理书单，家长记录共读感受。圈子定期整理邻里绘本漂流，孩子读过的书能继续传给下一位小伙伴。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🛠️</div>
+          <span class="tagline">实用技能</span>
+          <h3>维修与收纳圈</h3>
+          <p>小家电维修、旧物翻新、家里收纳改造。圈子里流行"一帖一图一费用"，把成本写明白，别人照着做才不会踩坑。</p>
+        </article>
+      </div>
+      <div class="grid grid-3" style="margin-top:1.3rem">
+        <article class="card">
+          <span class="tagline">邻里互助</span>
+          <h3>社区互助组</h3>
+          <p>代收快递、临时照看宠物、邻里拼车这些小事，都在九八堂论坛的互助组里解决。组内提倡小事当天回，大事留个电话方便沟通。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">二手循环</span>
+          <h3>闲置置换站</h3>
+          <p>鼓励先看尺寸再看价格，描述里写清成色与瑕疵。九八堂论坛的置换规则要求图文一致，遇到不符可以直接在帖内反馈。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">职业成长</span>
+          <h3>职场互助会</h3>
+          <p>简历互看、面试复盘、行业信息交流。圈子每月开设一次线上分享，主题由成员投票决定，讲者多为在岗三年的普通从业者。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap feature">
+      <div>
+        <div class="section-head" style="margin-bottom:1rem">
+          <h2>社区指南：<em>九八堂论坛</em>怎么逛、怎么发</h2>
+          <p>一个社区的生命力，来自清晰的规则和主动维护。九八堂论坛用几条简单约定，让讨论保持友善、真实、可查。</p>
+        </div>
+        <ul>
+          <li><strong>先看置顶再发帖。</strong>每个版块置顶都有一份发帖说明，写清楚标题格式与必须补充的信息，避免重复提问造成信息沉没。</li>
+          <li><strong>描述具体，不打哑谜。</strong>无论是求助还是分享，把时间、地点、条件、结果说清楚，别人才能给出真正有用的建议。</li>
+          <li><strong>尊重不同选择。</strong>生活没有标准答案，观点可以交锋，但对人的评价要克制。讨论就事论事，不上升到人身层面。</li>
+          <li><strong>商业信息走专门通道。</strong>想发布合作、招聘或推广内容，请使用九八堂论坛的商业信息入口，普通讨论区不欢迎硬广。</li>
+          <li><strong>遇到问题及时反馈。</strong>发现不实信息或纠纷描述，可点举报并说明理由，版主会在二十四小时内给出处理意见。</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80"
+             alt="九八堂论坛成员在桌边讨论社区指南与发帖规范的会议场景" loading="lazy" width="900" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>成员声音：他们在<em>九八堂论坛</em>得到了什么</h2>
+        <p>真实的反馈比数据更有说服力。以下来自不同生活阶段的成员，讲述他们在九八堂论坛被帮助、也帮助别人的经历。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <p>“刚到这座城工作，人生地不熟。在九八堂论坛的同城生活版问了下通勤路线，第二天就有人画了张示意图给我，还标注了哪段早高峰最容易堵。”</p>
+          <div class="author"><button class="author-avatar" type="button" data-author="林夏" data-bio="新媒体编辑，九八堂论坛注册两年的同城生活版成员。">林</button>林夏 · 同城生活版</div>
+        </article>
+        <article class="card">
+          <p>“家里老空调不制冷，本来准备换新的。九八堂论坛维修圈的帖子提醒我先清洗滤网和检查外机，照着做之后又能用了，省下一笔不小的开销。”</p>
+          <div class="author"><button class="author-avatar" type="button" data-author="周叙白" data-bio="自由设计师，喜欢在九八堂论坛分享家居修缮经验。">周</button>周叙白 · 维修收纳圈</div>
+        </article>
+        <article class="card">
+          <p>“带孩子共读半年，我最大的变化是不再焦虑。圈子里的家长会真实地说哪本书孩子不爱看，让我少走了很多弯路，也更愿意坚持每晚那二十分钟。”</p>
+          <div class="author"><button class="author-avatar" type="button" data-author="顾一诺" data-bio="两个孩子的家长，九八堂论坛亲子共读圈活跃成员。">顾</button>顾一诺 · 亲子共读圈</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问答：关于<em>九八堂论坛</em>的疑问</h2>
+        <p>新成员最常问的几个问题，整理如下。如果没找到答案，可以在话题广场发帖提问，版主和热心成员会及时回复。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">九八堂论坛适合什么样的人加入？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="faq-a"><p>只要你关心身边的生活，愿意认真写清楚自己的问题和经验，就适合加入。九八堂论坛的成员以本地生活者、兴趣爱好者、家长和普通上班族为主，讨论大多围绕具体可验证的信息展开，不需要专业背景也能参与。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">在九八堂论坛发帖有什么需要注意的？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="faq-a"><p>标题尽量写清核心信息，正文补充时间、地点、条件与结果。涉及交易或置换的帖子需要如实描述成色，涉及个人经历的建议隐去他人隐私。九八堂论坛鼓励把过程讲完整，这样帖子才有长期参考价值。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何参与线下活动？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="faq-a"><p>多数线下活动由各兴趣圈子自行发起，会在帖子里说明集合地点、时间、装备和人数上限。报名时请留意组织者给出的安全提示，活动过程中如身体不适要及时告知同伴，量力而行。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">遇到纠纷或不实信息怎么办？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="faq-a"><p>可以在帖子内使用举报功能，说明具体问题并附上证据线索。九八堂论坛的版主会核查后处理，必要时会对相关账号做出限制。我们更希望争议双方先在线下或私下沟通，把事实说清楚再决定是否公开。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">商业合作可以发布吗？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="faq-a"><p>可以，但需要通过专门的商业信息入口发布，并标注合作属性。普通讨论区仅接受与生活经验相关的分享，带有推广目的的内容若未标注，将被移动或处理。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <h2>加入九八堂论坛，把经验留给下一个人</h2>
+          <p>留下邮箱，我们会每周整理一次社区精选：值得一读的长帖、即将开始的线下活动、以及版主整理的实用清单。不发广告，随时可以退订。</p>
+          <p class="join-note">当前时间 2026年12月，本期精选已更新周边徒步路线与冬季居家保暖方案。</p>
+        </div>
+        <form id="joinForm" aria-label="订阅社区精选">
+          <label class="skip" for="joinEmail">你的邮箱地址</label>
+          <input id="joinEmail" type="email" placeholder="输入你的邮箱" required>
+          <button class="btn btn-primary" type="submit">订阅精选</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>九八堂论坛</h3>
+        <p style="font-size:.9rem">九八堂论坛是一个以本地生活交流社区和同城兴趣圈子为核心的讨论平台，记录日常经验，连接同频的人。</p>
+      </div>
+      <div>
+        <h3>热门板块</h3>
+        <ul>
+          <li><a href="#topics">同城生活</a></li>
+          <li><a href="#topics">兴趣圈子</a></li>
+          <li><a href="#topics">闲置置换</a></li>
+          <li><a href="#topics">职场经验</a></li>
+          <li><a href="#topics">亲子教育</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区支持</h3>
+        <ul>
+          <li><a href="#guide">社区指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">精选订阅</a></li>
+          <li><a href="#top">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#topics">浏览话题广场</a></li>
+          <li><a href="#circles">加入兴趣圈子</a></li>
+          <li><a href="#join">提交你的经验帖</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 九八堂论坛 · 本地生活交流社区</span>
+      <span>内容仅供交流参考，请结合实际情况判断使用</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-actions">
+  <button class="fab" type="button" id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+  <button class="fab" type="button" id="openReport" aria-label="举报反馈" title="举报反馈">!</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal-box">
+    <h3 id="authorTitle">成员信息</h3>
+    <p id="authorBio"></p>
+    <button class="btn btn-primary modal-close" type="button" data-close="authorModal">知道了</button>
+  </div>
+</div>
+
+<div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="modal-box">
+    <h3 id="postTitle">发布新话题</h3>
+    <p>在九八堂论坛发帖，写清具体信息更容易得到有效回复。</p>
+    <form id="postForm">
+      <div class="form-field">
+        <label for="postCat">所属板块</label>
+        <select id="postCat">
+          <option>同城生活</option>
+          <option>兴趣圈子</option>
+          <option>闲置置换</option>
+          <option>职场经验</option>
+          <option>亲子教育</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="postTitle">话题标题</label>
+        <input id="postTitleInput" type="text" placeholder="例如：本周末徒步路线求推荐" required>
+      </div>
+      <div class="form-field">
+        <label for="postBody">内容描述</label>
+        <textarea id="postBody" placeholder="补充时间、地点、条件与你的具体问题" required></textarea>
+      </div>
+      <button class="btn btn-primary modal-close" type="submit">提交话题</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-box">
+    <h3 id="reportTitle">举报与反馈</h3>
+    <p>发现不实信息、违规推广或不当言论，请告诉我们具体情况，版主会尽快核查。</p>
+    <form id="reportForm">
+      <div class="form-field">
+        <label for="reportType">问题类型</label>
+        <select id="reportType">
+          <option>不实信息</option>
+          <option>违规推广</option>
+          <option>不当言论</option>
+          <option>其他问题</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="reportDetail">补充说明</label>
+        <textarea id="reportDetail" placeholder="请描述涉及的帖子或用户行为" required></textarea>
+      </div>
+      <button class="btn btn-primary modal-close" type="submit">提交反馈</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "九八堂论坛",
+  "alternateName": "九八堂本地生活交流社区",
+  "url": "https://www.jiubatang.example/",
+  "description": "九八堂论坛是本地生活交流社区，涵盖同城聚会、兴趣圈子、二手闲置、职场经验、亲子教育等话题。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "九八堂论坛",
+    "url": "https://www.jiubatang.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.jiubatang.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* Active nav highlight */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  });
+  function updateActive(){
+    var pos = window.scrollY + 120;
+    var current = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) current = i;
+    });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* Topic filter */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postGrid .post'));
+  var emptyTip = document.getElementById('emptyTip');
+  function applyFilter(cat, keyword){
+    var visible = 0;
+    keyword = (keyword || '').trim().toLowerCase();
+    posts.forEach(function(p){
+      var okCat = (cat === 'all') || (p.dataset.cat === cat);
+      var text = (p.dataset.title + ' ' + p.textContent).toLowerCase();
+      var okKey = !keyword || text.indexOf(keyword) !== -1;
+      var show = okCat && okKey;
+      p.hidden = !show;
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+    return visible;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchHint').textContent = '';
+      applyFilter(chip.dataset.filter, '');
+    });
+  });
+
+  /* Search */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var kw = searchInput.value.trim();
+    if(!kw){
+      searchHint.textContent = '请输入关键词后再搜索，例如「闲置置换」「亲子共读」。';
+      return;
+    }
+    var count = applyFilter('all', kw);
+    chips.forEach(function(c){ c.classList.remove('active'); });
+    document.getElementById('topics').scrollIntoView({behavior:'smooth'});
+    searchHint.textContent = count > 0 ? '已找到 ' + count + ' 条与「' + kw + '」相关的话题。' : '暂时没有匹配「' + kw + '」的话题，换个说法试试。';
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){
+      applyFilter('all','');
+    }
+  });
+
+  /* Like / Save */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    var base = parseInt(btn.dataset.count, 10) || 0;
+    var liked = false;
+    btn.addEventListener('click', function(){
+      liked = !liked;
+      btn.classList.toggle('liked', liked);
+      btn.textContent = (liked ? '已赞 ' : '赞 ') + (liked ? base + 1 : base);
+      if(liked) toast('感谢点赞，这条话题已记入你的关注列表');
+    });
+  });
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '已收藏' : '收藏';
+      toast(on ? '已收藏该话题，可在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  /* Copy link */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('本页链接已复制到剪贴板'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('本页链接已复制到剪贴板'); }
+      catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Author modal */
+  var authorModal = document.getElementById('authorModal');
+  document.querySelectorAll('.author-avatar').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.getElementById('authorTitle').textContent = btn.dataset.author + ' · 九八堂论坛成员';
+      document.getElementById('authorBio').textContent = btn.dataset.bio;
+      authorModal.classList.add('show');
+    });
+  });
+
+  /* Post modal */
+  var postModal = document.getElementById('postModal');
+  document.getElementById('openPostModal').addEventListener('click', function(){
+    postModal.classList.add('show');
+  });
+
+  /* Report modal */
+  var reportModal = document.getElementById('reportModal');
+  document.getElementById('openReport').addEventListener('click', function(){
+    reportModal.classList.add('show');
+  });
+
+  /* Close modals */
+  document.querySelectorAll('.modal').forEach(function(modal){
+    modal.addEventListener('click', function(e){
+      if(e.target === modal) modal.classList.remove('show');
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal').forEach(function(m){ m.classList.remove('show'); });
+    }
+  });
+
+  /* Forms */
+  document.getElementById('postForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = document.getElementById('postTitleInput').value.trim();
+    postModal.classList.remove('show');
+    this.reset();
+    toast('话题「' + (title.slice(0,12) || '新话题') + '」已提交，等待版主审核');
+  });
+  document.getElementById('reportForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    reportModal.classList.remove('show');
+    this.reset();
+    toast('感谢反馈，版主会在 24 小时内核查并处理');
+  });
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('joinEmail').value.trim();
+    this.reset();
+    toast('订阅成功，精选内容将发送至 ' + email);
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Back to top */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
